@@ -21,9 +21,11 @@ def Home_Page(request):
     profile = Profile.objects.all()
     social = Social_Media.objects.all()
     portfolio = Portfolio.objects.all()
-    client = Client.objects.all()
+    projects = Project.objects.all()
+    for i in projects:
+        print(i)
     feedback = FeedBack.objects.filter(is_private=False)
-    context = {"about":about, "profile":profile, "social":social, "portfolio":portfolio, "client":client, "feedback":feedback}
+    context = {"about":about, "profile":profile, "social":social, "portfolio":portfolio, "projects":projects, "feedback":feedback}
     return render(request, "index.html", context)
 
 

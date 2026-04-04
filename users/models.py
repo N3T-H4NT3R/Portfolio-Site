@@ -44,12 +44,12 @@ class Social_Media(models.Model):
     def __str__(self) -> str:
         return self.link
 
-class Client(models.Model):
-    Client_Logo = models.ImageField(upload_to="client")
-    Client_Name = models.CharField(max_length=50)
+class Project(models.Model):
+    image = models.ImageField(upload_to="Projects/")
+    name = models.CharField(max_length=50)
 
     def __str__(self) -> str:
-        return self.Client_Name
+        return self.name
     
 class FeedBack(models.Model):
     fullname = models.CharField(max_length=50)

@@ -4,97 +4,61 @@ from django.conf import settings
 
 def generate_new_product_alert():
     html_content = '''
-    <html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Thank You for Your Feedback!</title>
-        <style>
-            body {
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                background-color: #f2f5f9;
-                margin: 0;
-                padding: 0;
-            }
-            .email-wrapper {
-                width: 100%;
-                padding: 40px 0;
-                background-color: #f2f5f9;
-            }
-            .container {
-                background-color: #ffffff;
-                max-width: 600px;
-                margin: 0 auto;
-                border-radius: 10px;
-                overflow: hidden;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            }
-            .header {
-                background: linear-gradient(135deg, #007bff, #00c6ff);
-                color: white;
-                padding: 25px;
-                text-align: center;
-            }
-            .header h1 {
-                margin: 0;
-                font-size: 26px;
-            }
-            .content {
-                padding: 30px 25px;
-                text-align: center;
-                color: #333;
-            }
-            .content h2 {
-                color: #007bff;
-                margin-bottom: 15px;
-            }
-            .content p {
-                font-size: 16px;
-                color: #555;
-                line-height: 1.6;
-            }
-            .btn {
-                display: inline-block;
-                background-color: #007bff;
-                color: #fff !important;
-                padding: 12px 25px;
-                border-radius: 5px;
-                text-decoration: none;
-                font-weight: bold;
-                transition: background-color 0.3s ease;
-                margin-top: 20px;
-            }
-            .btn:hover {
-                background-color: #0056b3;
-            }
-            .footer {
-                background-color: #f7f7f7;
-                color: #888;
-                text-align: center;
-                padding: 15px;
-                font-size: 13px;
-            }
-        </style>
-    </head>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Thank You</title>
+</head>
+<body style="margin:0; padding:0; font-family:Segoe UI, sans-serif; background:transparent;">
 
-    <body>
-        <div class="email-wrapper">
-            <div class="container">
-                <div class="header">
-                    <h1>🌟 N3T H4NT3R</h1>
-                </div>
-                <div class="content">
-                    <h2>Thank You for Your Feedback!</h2>
-                    <p>Thank you so much for your kindness and support. I truly appreciate the time, effort, and consideration you have given. It means a great deal to me, and I am sincerely grateful. Wishing you continued success, good health, and happiness in all that you do.</a>
-                </div>
-                <div class="footer">
+<table width="100%" cellspacing="0" cellpadding="0" bgcolor="transparent" style="padding:30px 0;">
+<tr>
+    <td align="center">
+
+        <!-- CARD -->
+        <table width="600" cellpadding="0" cellspacing="0" bgcolor="transparent" style="border-radius:20px; overflow:hidden; box-shadow:0 15px 40px rgba(0,0,0,0.15);">
+            
+            <!-- HEADER (narrow) -->
+            <tr>
+                <td align="center">
+                    <table cellpadding="0" cellspacing="0" style="width:280px; margin:0 auto; background:linear-gradient(135deg,#4facfe,#00f2fe)">
+                        <tr>
+                            <td align="center" style="padding:40px; color:#fff;">
+                                <img src="http://172.19.1.254:8000/static/images/prokfile/user-logo.jpg" alt="" width="100" height="100" style="display:block; border-radius:50%; border:3px solid #fff; margin-bottom:10px;">
+                                <div style="font-size:22px; font-weight:bold; letter-spacing:1px;">N3T H4NT3R</div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <!-- CONTENT -->
+            <tr>
+                <td style="padding:35px 30px; text-align:center; color:#555;">
+                    <h2 style="color:#222; margin-bottom:15px;">Thank You for Your Feedback!</h2>
+                    <p>Thank you so much for your kindness and support. I truly appreciate your time and effort. It means a lot to me.</p>
+                    <p>Wishing you continued success, good health, and happiness in everything you do.</p>
+                    <a href="#" style="display:inline-block; margin-top:25px; padding:14px 30px; border-radius:50px; background:linear-gradient(135deg,#4facfe,#00f2fe); color:#fff; text-decoration:none; font-weight:bold;">Visit Platform</a>
+                </td>
+            </tr>
+
+            <!-- FOOTER -->
+            <tr>
+                <td align="center" bgcolor="#f7f9fc" style="padding:20px; font-size:13px; color:#888;">
                     © 2025 N3T H4NT3R. All rights reserved.<br>
                     You received this email because you interacted with our platform.
-                </div>
-            </div>
-        </div>
-    </body>
-    </html>
+                </td>
+            </tr>
+
+        </table>
+
+    </td>
+</tr>
+</table>
+
+</body>
+</html>
     '''
     return html_content
 

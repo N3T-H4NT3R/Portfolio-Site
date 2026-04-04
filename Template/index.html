@@ -14,6 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
+    .client-logo{
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+    }
     a:visited{
       color: #ffffff;
     }
@@ -40,6 +45,87 @@
       box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
       animation: fadeIn 1s ease;
     }
+    .modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* CONTENT */
+.modal-content {
+  background: rgba(20,20,20,0.85);
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+  color: white;
+  position: relative;
+
+  transform: scale(0.8);
+  opacity: 0;
+  animation: zoomIn 0.3s ease forwards;
+}
+
+/* IMAGE */
+.modal-img {
+  max-width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+/* DESCRIPTION */
+.modal-desc {
+  font-size: 16px;
+  line-height: 1.8;
+  max-height: 120px;
+  overflow: hidden;
+  text-align: left;
+}
+
+/* EXPANDED */
+.modal-desc.expanded {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* BUTTON */
+.read-more-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: none;
+  background: #00adb5;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.read-more-btn:hover {
+  background: #008c92;
+}
+
+/* CLOSE */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* ANIMATION */
+@keyframes zoomIn {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
   </style>
 </head>
 
@@ -230,13 +316,7 @@
                 <h4 class="h4 service-item-title">Web development</h4>
 
                 <p class="service-item-text">
-                  Strong experience with React.js, Django REST Framework, and MySQL for building scalable, API-driven web applications. Skilled in front-end state management, RESTful API design, secure authentication flows, and relational database modeling and optimization using MySQL.
-                  <span style="padding: .2em 0; color: #9e9999;">Here are my projects 👇</span>
-                  <a style="color: #03e9fa; text-decoration: none;"
-href="http://localhost:8000/images/portfolios/project-3_Ji7Su9z.jpg">eCommerce Web Application</a>
-Full-stack eCommerce platform developed with React.js and Django REST Framework. Features include user authentication, product and category management, shopping cart, order processing, and REST API–based communication backed by a MySQL relational database.
-<strong style="color: #b49e81;">This Portfolio Website (Full-Stack Django)</strong>
-Developed a full-stack portfolio website using Django, implementing dynamic content management, server-side rendering, and database integration to showcase projects and backend functionality.
+                  Skilled in React.js, Django REST Framework, and MySQL for building scalable, API-driven web applications. Experienced in secure authentication flows, RESTful API design, front-end state management, and relational database modeling and optimization.
                 </p>
               </div>
 
@@ -252,13 +332,7 @@ Developed a full-stack portfolio website using Django, implementing dynamic cont
                 <h4 class="h4 service-item-title">Mobile apps</h4>
 
                 <p class="service-item-text">
-                  I am a React Native developer experienced in building production-ready mobile applications with secure back-end integration using Django REST Framework. I focus on clean architecture, API-driven development, and real-world application workflows.
-
-CBE Mobile Banking Application Clone
-Developed a full-featured mobile banking application using React Native and Django REST Framework. Implemented secure authentication and user verification, money transfer functionality, and transaction history through RESTful APIs, replicating real banking system behavior beyond UI.
-
-QR Code Scanner Application
-Built a React Native QR code scanner application integrated with a Django REST Framework back end. The app scans QR codes and sends the data securely to the server for validation and processing.
+                  Experienced in building production-ready mobile applications using React Native with clean architecture and API-driven development. Skilled in implementing real-world workflows, secure authentication, and responsive UI. Example: Developed a full-featured <span style="background-color: #424141;">CBE Mobile Banking Clone</span> with money transfers, user verification, and transaction history.
                 </p>
               </div>
 
@@ -274,7 +348,7 @@ Built a React Native QR code scanner application integrated with a Django REST F
                 <h4 class="h4 service-item-title">Web Security & Bug Bounty Hunter</h4>
 
                 <p class="service-item-text">
-                  I am a part-time bug bounty hunter on HackerOne, leveraging my full-stack experience with React.js, Django REST Framework, and MySQL to identify and report web vulnerabilities. My strong understanding of application architecture helps me effectively find issues such as authentication flaws, API misconfigurations, and SQL injection from both a developer’s and attacker’s perspective.
+                  I have strong web security skills and experience identifying and addressing vulnerabilities in real-world applications. You can trust me to ensure your project is secure, resilient, and protected against common issues like authentication flaws, API misconfigurations, and injection attacks.
                 </p>
               </div>
 
@@ -327,15 +401,14 @@ Built a React Native QR code scanner application integrated with a Django REST F
         <section class="clients">
 
           
-          <h3 class="h3 clients-title">Clients</h3>
+          <h3 class="h3 clients-title">Projects</h3>
           
           <ul class="clients-list has-scrollbar">
-            {% for i in client %}
-
+            {% for i in projects %}
             <li class="clients-item">
-              <a href="{{i.Client_Link}}">
-                <img src="{{i.Client_Logo.url}}">
-                <p style="text-align: center;">{{i.Client_Name}}</p>
+              <a href="{{i.pdf.url}}">
+                <img class="client-logo" src="{{i.image.url}}">
+                <p style="text-align: center;">{{i.pdf.url}}</p>
               </a>
             </li>
             {% endfor %}
@@ -507,32 +580,40 @@ This project demonstrates advanced full-stack skills and the ability to replicat
 
           <ul class="project-list">
 
-            {% for i in portfolio %}
+          {% for i in portfolio %}
+          
+          <li class="project-item active" data-filter-item data-category="{{ i.category }}">
+            <a href="#">
 
-            <li class="project-item  active" data-filter-item data-category={{i.category}}>
-              <a href={{i.image.url}}>
+            <div class="project-card"
+                onclick="openImage('{{ i.image.url }}', `{{ i.distribution|escapejs }}`)"
+                style="cursor:pointer;">
 
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+              <figure class="project-img" style="width: 220px; padding: 15px;">
+                <div class="project-item-icon-box">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </div>
 
-                  <img src={{i.image.url}} alt="Project Logo" loading="lazy">
-                </figure>
+                <img src="{{ i.image.url }}" alt="Project Logo" loading="lazy">
+              </figure>
 
-                <h3 class="project-title">{{i.name}}</h3>
-                {% if i.source_code %}
-                <a href={{i.source_code}} class="project-title">Source Code</a>
-                {% endif %}
-                <h3 class="project-title">{{i.distribution}}</h3>
-                <h3 class="project-title">{{i.date}}</h3>
+              {% if i.source_code %}
+                <a href="{{ i.source_code }}" target="_blank"
+                  onclick="event.stopPropagation()"
+                  style="display:block; color:lightblue; text-align:center;">
+                  Source Code
+                </a>
+              {% endif %}
+              <h3 class="project-title">{{ i.title }}</h3>
 
-              </a>
-            </li>
+            </div>
 
-            {% endfor %}
+          </a>
+          </li>
 
-          </ul>
+          {% endfor %}
+
+        </ul>
 
         </section>
 
@@ -602,6 +683,103 @@ This project demonstrates advanced full-stack skills and the ability to replicat
   <script src="{% static '/js/script.js' %}"></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+<!-- ================= MODAL ================= -->
+<div id="imageModal" class="modal">
+
+  <div class="modal-content">
+
+    <!-- Close -->
+    <span class="close-btn" onclick="closeImage()">&times;</span>
+
+    <!-- Image -->
+    <img id="popupImage" class="modal-img">
+
+    <!-- Description -->
+    <p id="desc" class="modal-desc"></p>
+
+    <!-- Toggle -->
+    <button id="toggleBtn" onclick="toggleText()" class="read-more-btn">
+      Read More
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+
+let fullText = "";
+let isExpanded = false;
+
+// SETTINGS
+const PREVIEW_LENGTH = 300;   // preview chars
+const MAX_WORDS = 2000;      // max words allowed
+
+function limitWords(text, maxWords) {
+  let words = text.split(" ");
+  if (words.length > maxWords) {
+    return words.slice(0, maxWords).join(" ") + "...";
+  }
+  return text;
+}
+
+// 🔥 Preserve formatting
+function formatText(text) {
+  return text
+    .replace(/\n/g, "<br>")
+    .replace(/✅/g, "✔️ ");
+}
+
+function openImage(url, description) {
+  document.getElementById('popupImage').src = url;
+
+  // limit large text
+  fullText = limitWords(description, MAX_WORDS);
+
+  isExpanded = false;
+
+  let shortText = fullText.substring(0, PREVIEW_LENGTH);
+
+  document.getElementById('desc').innerHTML = formatText(shortText) + "...";
+  document.getElementById('desc').classList.remove('expanded');
+
+  document.getElementById('toggleBtn').innerText = "Read More";
+
+  document.getElementById('imageModal').style.display = 'flex';
+}
+
+function closeImage() {
+  document.getElementById('imageModal').style.display = 'none';
+}
+
+function toggleText() {
+  let desc = document.getElementById('desc');
+  let btn = document.getElementById('toggleBtn');
+
+  if (!isExpanded) {
+    desc.innerHTML = formatText(fullText);
+    desc.classList.add('expanded');
+    btn.innerText = "Show Less";
+    isExpanded = true;
+  } else {
+    desc.innerHTML = formatText(fullText.substring(0, PREVIEW_LENGTH)) + "...";
+    desc.classList.remove('expanded');
+    btn.innerText = "Read More";
+    isExpanded = false;
+  }
+}
+
+// click outside
+window.onclick = function(e) {
+  let modal = document.getElementById('imageModal');
+  if (e.target === modal) {
+    closeImage();
+  }
+}
+
+</script>
 
 </body>
 
